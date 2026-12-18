@@ -1,0 +1,15 @@
+[submodule "libs/cmake"]
+	path = libs/cmake
+	url = https://github.com/Kitware/CMake.git
+[submodule "libs/meson"]
+	path = libs/meson
+	url = https://github.com/mesonbuild/meson.git
+[submodule "libs/ninja"]
+	path = libs/ninja
+	url = https://github.com/ninja-build/ninja.git
+[submodule "libs/conan"]
+	path = libs/conan
+	url = https://github.com/conan-io/conan.git
+[submodule "libs/vcpkg"]
+	path = libs/vcpkg
+	url = https://github.com/microsoft/vcpkg.git
