@@ -41,3 +41,25 @@ family, under the same pattern as blib and btk.
 6. **Stabilization gate.** Combining work in this repo follows the gate
    Robert set Dec 18: library/tooling (btk/blib) and language (blang)
    stabilize first.
+
+---
+
+## Build instructions — added Dec 18, 2026 (documentation only; no build run)
+## Toolchain
+This category IS the toolchain layer: Ninja bootstraps with a C++ compiler, CMake builds with a host compiler, Meson is Python (pip), vcpkg bootstraps itself, Conan is a Python package.
+
+## Build order (against the pinned references)
+1. `libs/ninja` first (`./configure.py --bootstrap` or CMake). 2. `libs/cmake` (bootstrap + build, using the built Ninja as generator). 3. `libs/meson` (`pip install .` into a venv). 4. `libs/vcpkg` (`./bootstrap-vcpkg.sh`). 5. `libs/conan` (pip, in the same venv discipline).
+
+## Entry points
+As listed per tool — each tool's own canonical bootstrap, no shortcuts.
+
+## Verification a builder runs first
+1. Pin audit against .gitmodules and registry §8. 2. Each tool builds a hello-world matrix project (C and C++ targets) end-to-end. 3. Cross-check: the same sample project built via CMake+Ninja and via Meson+Ninja, artefacts compared — the build tools agree, or the difference is understood and recorded.
+
+**Standing constraints on any future build:** the pinned references are
+read-only inputs — never edit inside a submodule; all combined code lands in
+this repo's own tree. Licences are load-bearing: record provenance per
+component before absorbing anything. Any failure stops and is reported;
+nothing is claimed built on the strength of a command merely having run —
+verification output is the evidence.
